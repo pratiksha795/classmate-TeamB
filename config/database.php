@@ -1,18 +1,6 @@
 <?php
 /**
- * Common Database Connection for Team B – Coaching Class Management System
+ * ClassMate - Centralized Database Bridge
+ * Delegates to config/db.php so every module shares one connection to `classmate_final_db`.
  */
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "classmate_db";
-
-mysqli_report(MYSQLI_REPORT_OFF);
-$conn = mysqli_connect($host, $username, $password, $database);
-
-if (!$conn) {
-    die("Database Connection Failed: " . mysqli_connect_error());
-}
-
-mysqli_set_charset($conn, "utf8mb4");
-?>
+require_once __DIR__ . '/db.php';
